@@ -19,6 +19,10 @@ class PersonalReminderUiContractTest {
         assertTrue(template.contains("personal-reminder-item personal-reminder-item--price"));
         assertTrue(template.contains("personal-reminder-item personal-reminder-item--debt"));
         assertTrue(template.contains("personal-reminder-icon"));
+        assertTrue(template.contains("personal-reminder-content"));
+        assertTrue(template.contains("class=\"personal-reminder-prefix\">Cần xử lý:"));
+        assertTrue(template.contains("background: #fff4d6"));
+        assertTrue(template.contains("color: #07569c"));
         assertFalse(template.contains("small text-danger personal-daily-reminder"));
     }
 }

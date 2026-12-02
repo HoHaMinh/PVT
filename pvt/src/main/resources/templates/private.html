@@ -50,52 +50,50 @@
         }
         .personal-daily-reminder {
             display: flex;
-            flex-wrap: wrap;
-            align-items: stretch;
-            gap: 0.75rem;
+            align-items: flex-start;
+            gap: 0.85rem;
+            width: 100%;
+            max-width: 1120px;
             margin-top: 0.85rem;
+            padding: 0.9rem 1rem;
+            border: 1px solid #f0d38b;
+            border-left: 5px solid #d97706;
+            border-radius: 0.6rem;
+            background: #fff4d6;
+            color: #7c2d12;
+            box-shadow: 0 0.2rem 0.65rem rgba(124, 45, 18, 0.09);
+        }
+        .personal-reminder-content {
+            display: grid;
+            gap: 0.4rem;
+            padding-top: 0.18rem;
         }
         .personal-reminder-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex: 1 1 420px;
-            max-width: 760px;
-            min-height: 58px;
-            padding: 0.8rem 1rem;
-            border: 1px solid #a9cbee;
-            border-left: 5px solid #0d6efd;
-            border-radius: 0.6rem;
-            background: linear-gradient(135deg, #f4f8ff 0%, #eaf3ff 100%);
-            color: #084c9e;
-            font-size: 1.02rem;
+            font-size: 1.05rem;
             font-weight: 600;
-            line-height: 1.4;
-            box-shadow: 0 0.2rem 0.65rem rgba(5, 66, 140, 0.1);
+            line-height: 1.45;
         }
-        .personal-reminder-item--debt {
-            border-color: #f1c58d;
-            border-left-color: #e67e22;
-            background: linear-gradient(135deg, #fffaf2 0%, #fff2df 100%);
-            color: #93410c;
-            box-shadow: 0 0.2rem 0.65rem rgba(166, 83, 12, 0.1);
+        .personal-reminder-prefix {
+            color: #b45309;
+            font-weight: 800;
         }
         .personal-reminder-icon {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            flex: 0 0 30px;
-            width: 30px;
-            height: 30px;
+            flex: 0 0 38px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            background: #0d6efd;
-            color: #fff;
-            font-size: 1.05rem;
-            font-weight: 800;
-            line-height: 1;
+            border: 1px solid #bfd3e8;
+            background: #fff;
+            color: #07569c;
+            box-shadow: 0 0.15rem 0.45rem rgba(7, 86, 156, 0.14);
         }
-        .personal-reminder-item--debt .personal-reminder-icon {
-            background: #e67e22;
+        .personal-reminder-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
         }
         @keyframes response-summary-title-sparkle {
             0%, 72%, 100% {
@@ -121,16 +119,16 @@
         }
         @media (max-width: 767.98px) {
             .personal-daily-reminder {
-                display: grid;
-                grid-template-columns: 1fr;
-                gap: 0.6rem;
+                gap: 0.7rem;
+                padding: 0.8rem 0.85rem;
             }
             .personal-reminder-item {
-                width: 100%;
-                max-width: none;
-                min-height: 54px;
-                padding: 0.72rem 0.85rem;
                 font-size: 0.95rem;
+            }
+            .personal-reminder-icon {
+                flex-basis: 34px;
+                width: 34px;
+                height: 34px;
             }
             .tab-selector-shell.mobile-dropdown-mode #mobileTabToggle {
                 display: flex;
@@ -524,15 +522,24 @@
 
             <div th:if="${personalReminder != null and personalReminder.hasAny()}"
                  class="personal-daily-reminder" role="status" aria-label="Nhắc việc cá nhân">
-                <div th:if="${personalReminder.priceLookupPending}"
-                     class="personal-reminder-item personal-reminder-item--price">
-                    <span class="personal-reminder-icon" aria-hidden="true">!</span>
-                    <span>Bạn có nội dung tra giá cần xác nhận.</span>
-                </div>
-                <div th:if="${personalReminder.importAlertPending}"
-                     class="personal-reminder-item personal-reminder-item--debt">
-                    <span class="personal-reminder-icon" aria-hidden="true">!</span>
-                    <span>Bạn có hóa đơn nhập khẩu cần báo kế toán do gần đến hạn theo ngày vận đơn/tờ khai.</span>
+                <span class="personal-reminder-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </span>
+                <div class="personal-reminder-content">
+                    <div th:if="${personalReminder.priceLookupPending}"
+                         class="personal-reminder-item personal-reminder-item--price">
+                        <span class="personal-reminder-prefix">Cần xử lý:</span>
+                        <span>Bạn có nội dung tra giá cần xác nhận.</span>
+                    </div>
+                    <div th:if="${personalReminder.importAlertPending}"
+                         class="personal-reminder-item personal-reminder-item--debt">
+                        <span class="personal-reminder-prefix">Cần xử lý:</span>
+                        <span>Bạn có hóa đơn nhập khẩu cần báo kế toán do gần đến hạn theo ngày vận đơn/tờ khai.</span>
+                    </div>
                 </div>
             </div>
         </div>

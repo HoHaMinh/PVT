@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý thông báo lịch - PVT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link th:href="@{/css/Style.css}" rel="stylesheet">
+    <style>
+        .message-card { border-left: 5px solid #0d6efd; }
+        .field-help { color: #6c757d; font-size: .875rem; }
+        textarea { min-height: 76px; resize: vertical; }
+    </style>
+</head>
+<body class="bg-light">
+<div class="container-fluid p-0">
+    <div th:replace="~{fragments :: header}"></div>
+    <nav th:replace="~{fragments :: nav}"></nav>
+
+    <main class="container py-4">
+        <div class="mb-4">
+            <h3 class="text-primary fw-bold mb-1">Quản lý thông báo lịch</h3>
+            <p class="text-muted mb-0">Nội dung đã lưu sẽ hiển thị ở đầu trang Lịch cần làm của mọi người.</p>
+        </div>
+
+        <div th:if="${mess}" class="alert alert-success fw-bold" th:text="${mess}"></div>
+        <div th:if="${error}" class="alert alert-danger fw-bold" th:text="${error}"></div>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white fw-bold">Thêm thông báo mới</div>
+            <div class="card-body">
+                <form method="post" th:action="@{/home/manager/security-messages/create}">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-bold" for="newStr1">Tiêu đề</label>
+                            <input id="newStr1" name="str1" maxlength="255" class="form-control"
+                                   placeholder="Ví dụ: Lịch tháng 11">
+                            <div class="field-help">Hiển thị thành một dòng tiêu đề màu đậm.</div>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label fw-bold" for="newStr2">Nội dung đỏ 1</label>
+                            <textarea id="newStr2" name="str2" maxlength="255" class="form-control"></textarea>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label fw-bold" for="newStr3">Nội dung đỏ 2</label>
+                            <textarea id="newStr3" name="str3" maxlength="255" class="form-control"></textarea>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label fw-bold" for="newStr4">Nội dung đỏ 3</label>
+                            <textarea id="newStr4" name="str4" maxlength="255" class="form-control"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Thêm thông báo</button>
+                </form>
+            </div>
+        </section>
+
+        <div th:if="${#lists.isEmpty(securityMessages)}" class="alert alert-info">
+            Chưa có thông báo nào. Hãy nhập nội dung ở biểu mẫu phía trên.
+        </div>
+
+        <section th:each="message, status : ${securityMessages}" class="card message-card shadow-sm mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong th:text="'Thông báo ' + ${status.count}">Thông báo</strong>
+                <span class="text-muted small" th:text="'ID: ' + ${message.id}"></span>
+            </div>
+            <div class="card-body">
+                <form method="post" th:action="@{/home/manager/security-messages/{id}/update(id=${message.id})}">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label fw-bold" th:for="'str1-' + ${message.id}">Tiêu đề</label>
+                            <input th:id="'str1-' + ${message.id}" name="str1" maxlength="255"
+                                   class="form-control" th:value="${message.str1}">
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label fw-bold" th:for="'str2-' + ${message.id}">Nội dung đỏ 1</label>
+                            <textarea th:id="'str2-' + ${message.id}" name="str2" maxlength="255"
+                                      class="form-control" th:text="${message.str2}"></textarea>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label fw-bold" th:for="'str3-' + ${message.id}">Nội dung đỏ 2</label>
+                            <textarea th:id="'str3-' + ${message.id}" name="str3" maxlength="255"
+                                      class="form-control" th:text="${message.str3}"></textarea>
+                        </div>
+                        <div class="col-12 col-lg-4">
+                            <label class="form-label fw-bold" th:for="'str4-' + ${message.id}">Nội dung đỏ 3</label>
+                            <textarea th:id="'str4-' + ${message.id}" name="str4" maxlength="255"
+                                      class="form-control" th:text="${message.str4}"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3">Lưu thay đổi</button>
+                </form>
+                <form method="post" class="mt-2"
+                      th:action="@{/home/manager/security-messages/{id}/delete(id=${message.id})}"
+                      onsubmit="return confirm('Xóa thông báo này?');">
+                    <button type="submit" class="btn btn-outline-danger">Xóa thông báo</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
